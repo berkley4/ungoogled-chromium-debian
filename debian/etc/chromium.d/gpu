@@ -5,6 +5,10 @@
 #export CHROMIUM_FLAGS="$CHROMIUM_FLAGS --ozone-platform-hint=wayland"
 
 # GL - enable this if you've disabled vulkun (or compiled it out)
+#      might be needed on old cards in conjunction with disabling
+#      vulkan flags (n /etc/chromium.d/vulkan) in order to enable
+#      hardware video decoding
+#
 #export CHROMIUM_FLAGS="$CHROMIUM_FLAGS --use-angle=gl"
 
 

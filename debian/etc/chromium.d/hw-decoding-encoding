@@ -1,10 +1,13 @@
 # https://chromium.googlesource.com/chromium/src/+/main/docs/gpu/vaapi.md#vaapi-on-linux
 #
-# One can also try editing /etc/chromium.d/gpu to enable/disable the following...
+# One can also try editing /etc/chromium.d/gpu to enable the following...
 #   --ignore-gpu-blocklist
 #   --disable-gpu-driver-bug-workaround
 #   --ozone-platform-hint=wayland
+#   --use-angle=gl
 #
+# If enabling --use-angle=gl, make sure to disable any conflicting
+# flags in /etc/chromium.d/vulkan
 
 ### GL
 export CHROMIUM_FLAGS="$CHROMIUM_FLAGS --enable-features=AcceleratedVideoDecodeLinuxGL"
