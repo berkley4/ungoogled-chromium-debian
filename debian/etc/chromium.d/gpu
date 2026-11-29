@@ -22,9 +22,6 @@
 #export CHROMIUM_FLAGS="$CHROMIUM_FLAGS --num-raster-threads=2"
 
 
-# Enable purging stale entries in the GrShader disk cache on program start
-#export CHROMIUM_FLAGS="$CHROMIUM_FLAGS --enable-features=ClearGrShaderDiskCacheOnInvalidPrefix"
-
 # Process the LayerTree with the GPU
 #export CHROMIUM_FLAGS="$CHROMIUM_FLAGS --enable-features=TreesInViz"
 

@@ -2,10 +2,6 @@
 # See https://github.com/reillyeon/isolated-web-apps for more information
 export CHROMIUM_FLAGS="$CHROMIUM_FLAGS --enable-isolated-web-apps"
 
-# Out-of-Process iframes (OOPIFs) for the PDF Viewer
-# See - https://www.chromium.org/developers/design-documents/oop-iframes/
-export CHROMIUM_FLAGS="$CHROMIUM_FLAGS --enable-features=PdfOopif"
-
 
 ### !! Flags below can break/cause problems with some websites
 

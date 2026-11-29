@@ -72,7 +72,6 @@ UC_P_DIRS="$UC_DIR/patches/core $UC_DIR/patches/extra"
 [ -n "$FONTATIONS_PDF" ] || FONTATIONS_PDF=1
 [ -n "$GOOGLE_API_KEYS" ] || GOOGLE_API_KEYS=1
 [ -n "$GOOGLE_UI_URLS" ] || GOOGLE_UI_URLS=1
-[ -n "$GRCACHE_PURGE" ] || GRCACHE_PURGE=0
 [ -n "$GTK" ] || GTK=1
 [ -n "$LENS" ] || LENS=0
 [ -n "$LENS_TRANSLATE" ] || LENS_TRANSLATE=1
@@ -920,11 +919,6 @@ fi
 
 if [ $GOOGLE_UI_URLS -eq 1 ]; then
   DSB="$DSB -e \"/^chrome\/common\/url_constants\.h/d\""
-fi
-
-
-if [ $GRCACHE_PURGE -eq 1 ]; then
-  FLAG_GPU="$FLAG_GPU -e \"/ClearGrShaderDiskCacheOnInvalidPrefix/s@^#@@\""
 fi
 
 
