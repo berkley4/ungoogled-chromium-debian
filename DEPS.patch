@@ -210,7 +210,7 @@
        'dep_type': 'cipd',
 @@ -2579,15 +2549,6 @@
    'src/third_party/leveldatabase/src':
-     Var('chromium_git') + '/external/leveldb.git' + '@' + 'bb74ef739973a70ca9f0d90788a1da89b788c0ad',
+     Var('chromium_git') + '/external/leveldb.git' + '@' + '29465588d3dfdc80fba5e198037582b8fdb5dd60',
  
 -  'src/third_party/libFuzzer/src':
 -    Var('chromium_git') + '/external/github.com/llvm/llvm-project/compiler-rt/lib/fuzzer.git' + '@' +  Var('libfuzzer_revision'),
@@ -276,7 +276,7 @@
 -    Var('chromium_git') + '/chromiumos/platform/libva-fake-driver.git' + '@' + '04f902b9ba9f8083b19d22e7b55591bbcaae31c0',
 -
    'src/third_party/libvpx/source/libvpx':
-     Var('chromium_git') + '/webm/libvpx.git' + '@' +  'fb1279dcc6db0cbfb0b6015d0ba7587759c5625a',
+     Var('chromium_git') + '/webm/libvpx.git' + '@' +  '2d4d88aa0ca3c57e57c40bf311ba4b3dec2a53e4',
  
 @@ -2829,7 +2775,7 @@
          'version': Var('siso_version'),
