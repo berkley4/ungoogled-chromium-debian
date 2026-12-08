@@ -1,6 +1,6 @@
 base/third_party/double_conversion/BUILD.gn.bundled
 build/config/freetype/freetype.gni.bundled
-third_party/angle/src/third_party/libXNVCtrl/BUILD.gn.bundled
+third_party/angle/src/third_party/libxnvctrl/BUILD.gn.bundled
 third_party/brotli/BUILD.gn.bundled
 third_party/dav1d/BUILD.gn.bundled
 third_party/ffmpeg/BUILD.gn.bundled

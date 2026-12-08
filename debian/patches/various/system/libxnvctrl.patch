@@ -1,0 +1,31 @@
+--- a/build/linux/unbundle/replace_gn_files.py
++++ b/build/linux/unbundle/replace_gn_files.py
+@@ -59,7 +59,7 @@
+     'libvpx': 'third_party/libvpx/BUILD.gn',
+     'libwebp': 'third_party/libwebp/BUILD.gn',
+     'libxml': 'third_party/libxml/BUILD.gn',
+-    'libXNVCtrl': 'third_party/angle/src/third_party/libXNVCtrl/BUILD.gn',
++    'libXNVCtrl': 'third_party/angle/src/third_party/libxnvctrl/BUILD.gn',
+     'libxslt': 'third_party/libxslt/BUILD.gn',
+     'libyuv': 'third_party/libyuv/BUILD.gn',
+     'openh264': 'third_party/openh264/BUILD.gn',
+--- a/build/linux/unbundle/libXNVCtrl.gn
++++ b/build/linux/unbundle/libXNVCtrl.gn
+@@ -1,7 +1,7 @@
+ import("//build/shim_headers.gni")
+ 
+ shim_headers("libXNVCtrl_shim") {
+-  root_path = "../../../../../third_party/libXNVCtrl"
++  root_path = "../../../../../third_party/libxnvctrl"
+   prefix = "NVCtrl/"
+   headers = [
+     "NVCtrl.h",
+@@ -10,7 +10,7 @@
+   ]
+ }
+ 
+-source_set("libXNVCtrl") {
++source_set("libxnvctrl") {
+   deps = [ ":libXNVCtrl_shim" ]
+   libs = [
+     "XNVCtrl",
