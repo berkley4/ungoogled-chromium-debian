@@ -1,10 +1,10 @@
 # Start with a maximised (non-fullscreen) window
 export CHROMIUM_FLAGS="$CHROMIUM_FLAGS --start-maximized"
 
-# Opens popups as tabs instead
+# Open popups as tabs instead of windows
 #export CHROMIUM_FLAGS="$CHROMIUM_FLAGS --popups-to-tabs"
 
-# Disables JavaScript dialog boxes triggered by 'beforeunload'
+# Disable JavaScript dialog boxes triggered by 'beforeunload'
 # Often used to maliciously/annoyingly trigger a popup when closing a tab
 #export CHROMIUM_FLAGS="$CHROMIUM_FLAGS --disable-beforeunload"
 
@@ -17,7 +17,7 @@ export CHROMIUM_FLAGS="$CHROMIUM_FLAGS --start-maximized"
 #export CHROMIUM_FLAGS="$CHROMIUM_FLAGS --force-dark-mode"
 #export CHROMIUM_FLAGS="$CHROMIUM_FLAGS --web-ui-dark-mode"
 
-# Prevents link/text dragging and allows selecting text within links
+# Prevent link/text dragging and allows selecting text within links
 # Also allows text selection without first clearing an existing selection
 #export CHROMIUM_FLAGS="$CHROMIUM_FLAGS --enable-features=DisableLinkDrag"
 
@@ -25,14 +25,14 @@ export CHROMIUM_FLAGS="$CHROMIUM_FLAGS --start-maximized"
 #export CHROMIUM_FLAGS="$CHROMIUM_FLAGS --omnibox-autocomplete-filtering=search-chrome"
 
 
-# Sets visibility of the avatar button.
+# Set visibility of the avatar button.
 # Choices are: always, incognito-and-guest or never
 export CHROMIUM_FLAGS="$CHROMIUM_FLAGS --show-avatar-button=never"
 
 # Enable the chrome labs button/menu.
 #export CHROMIUM_FLAGS="$CHROMIUM_FLAGS --chrome-labs"
 
-# Hides the bookmark bar in new tab pages
+# Hide the bookmark bar in new tab pages
 #export CHROMIUM_FLAGS="$CHROMIUM_FLAGS --bookmark-bar-ntp=none"
 
 # This includes the puzzle piece icon as well as any pinned extensions.
@@ -41,10 +41,13 @@ export CHROMIUM_FLAGS="$CHROMIUM_FLAGS --show-avatar-button=never"
 # Hide the "Press Esc to exit full screen" message
 #export CHROMIUM_FLAGS="$CHROMIUM_FLAGS --hide-fullscreen-exit-ui"
 
-# Disables the QR generator for sharing page links
+# Enable mouse middle click autoscroll
+export CHROMIUM_FLAGS="$CHROMIUM_FLAGS --enable-features=MiddleClickAutoscroll"
+
+# Disable the QR generator for sharing page links
 export CHROMIUM_FLAGS="$CHROMIUM_FLAGS --enable-features=DisableQRGenerator"
 
-# Disables the sharing hub button
+# Disable the sharing hub button
 #export CHROMIUM_FLAGS="$CHROMIUM_FLAGS --disable-sharing-hub"
 
 # Hide the side panel button
@@ -53,7 +56,7 @@ export CHROMIUM_FLAGS="$CHROMIUM_FLAGS --hide-sidepanel-button"
 # Hide tab close buttons
 #export CHROMIUM_FLAGS="$CHROMIUM_FLAGS --hide-tab-close-buttons"
 
-# Disables tab hover cards
+# Disable tab hover cards
 #export CHROMIUM_FLAGS="$CHROMIUM_FLAGS --tab-hover-cards=none"
 
 # Remove the tabsearch button

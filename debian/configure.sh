@@ -76,7 +76,6 @@ UC_P_DIRS="$UC_DIR/patches/core $UC_DIR/patches/extra"
 [ -n "$LENS" ] || LENS=0
 [ -n "$LENS_TRANSLATE" ] || LENS_TRANSLATE=1
 [ -n "$LOCALES_EXTRA" ] || LOCALES_EXTRA=1
-[ -n "$MCLICK_AUTOSCROLL" ] || MCLICK_AUTOSCROLL=1
 [ -n "$MUTEX_PI" ] || MUTEX_PI=1
 [ -n "$OAUTH2" ] || OAUTH2=0
 [ -n "$OPENTYPE_SVG" ] || OPENTYPE_SVG=0
@@ -958,11 +957,6 @@ if [ $LOCALES_EXTRA -eq 0 ]; then
 
   P1=enable-extra-locales.patch
   SER_UC="$SER_UC -e \"/^extra\/ungoogled-chromium\/$P1/s@^@#@\""
-fi
-
-
-if [ $MCLICK_AUTOSCROLL -eq 0 ]; then
-  op_disable="$op_disable enable/middle-click-autoscroll.patch"
 fi
 
 

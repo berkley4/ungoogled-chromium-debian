@@ -152,18 +152,14 @@ LENS			0		Goodle Lens
                                         2 - enable fully
 
 LOCALES_EXTRA		1		Extra locales (via upstream ungoogled chromium patch)
-MCLICK_AUTOSCROLL	1		Enable middle click autoscroll
-
 MUTEX_PI		1		Mutex priority inheritance
 PART_LOCK_PI		1		Partition lock priority inheritance
-
 SYS_NOTIFICATIONS	1		System notifications (chrome will fall back to using native notifications if disabled)
-
 OAUTH2			0		Enable OAuth 2.0 client switches
 OPENTYPE_SVG		1		Opentype SVG support
 OZONE_WAYLAND		1		Wayland ozone platform (experimental; can be disabled by wayland users)
 PDF_JS			0		PDF javascript support (also disables XFA forms support)
-PIPEWIRE		1
+PIPEWIRE		1		Audio/video routing/processing server
 PRINT_PREVIEW		1		Can be disabled to replace the print dialogue with the system one
 PULSE			1		Pulseaudio
 
