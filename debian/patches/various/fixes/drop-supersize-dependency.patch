@@ -1,0 +1,11 @@
+--- a/tools/binary_size/BUILD.gn
++++ b/tools/binary_size/BUILD.gn
+@@ -25,7 +25,7 @@
+   ]
+ }
+ 
+-if (is_linux) {
++if (false) {
+   group("caspian_all") {
+     testonly = true
+     deps = [
