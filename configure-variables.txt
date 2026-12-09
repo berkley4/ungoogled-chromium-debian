@@ -71,8 +71,8 @@ BUILD_TS		0		0 = build system default (do nothing)
 					The timestamp is build into the code and values of 1 and 2 might help the ccache hit rate
 					as a newer timestamp could trigger re-compilation. A value of 1 is the default when CCACHE=1.
 
-TIMESTAMP		<epoch>		Use a custom ten digit unix epoch for BUILD_TS=2 (needs to start with a non-zero digit)
-					Run the following command to return the current epoch: date +%s
+TS			<epoch>		Use a custom ten digit unix epoch for BUILD_TS=2 (needs to start with a non-zero digit)
+					A value of 0 can be used to for the current time
 
 CCACHE			0		Enable the use of the the ccache compilation cache utility
 

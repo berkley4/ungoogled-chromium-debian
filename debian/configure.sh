@@ -244,8 +244,8 @@ if [ $POLLY -eq 0 ] && [ $POLLY_VEC -eq 1 ]; then
   exit 1
 fi
 
-if [ -n "$TIMESTAMP" ] && [ -n "$BUILD_TS" ] && [ $BUILD_TS -lt 2 ]; then
-  printf '%s\n' "ERROR: Cannot set TIMESTAMP when BUILD_TS=$BUILD_TS"
+if [ -n "$TS" ] && [ $TS -ne 0 ] && [ -n "$BUILD_TS" ] && [ $BUILD_TS -lt 2 ]; then
+  printf '%s\n' "ERROR: Cannot set TS when BUILD_TS=$BUILD_TS"
   exit 1
 fi
 
@@ -261,16 +261,16 @@ done
 
 
 
-case $TIMESTAMP in
-  [1-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9])
+case $TS in
+  0|[1-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9])
     BUILD_TS=2 ;;
 
   "")
-    # This is inert as we test for TIMESTAMP > 0 in the main BUILD_TS section
-    TIMESTAMP=0 ;;
+    # Set dummy integer value to ensure that shell tests process TS without error
+    TS=-1 ;;
 
   *)
-    printf '%s\n' "ERROR: Invalid value for TIMESTAMP: $TIMESTAMP"
+    printf '%s\n' "ERROR: Invalid value for TS: $TS"
     exit 1 ;;
 esac
 
@@ -439,11 +439,15 @@ fi
 if [ $BUILD_TS -eq 1 ]; then
   op_enable="$op_enable build-timestamp/use-non-official-build-timestamp.patch"
 elif [ $BUILD_TS -eq 2 ]; then
-  if [ $TIMESTAMP -gt 0 ]; then
-    sed -e "/print/s@[0-9][0-9]*@$TIMESTAMP@" \
-        -i $OP_DIR/build-timestamp/compute-fixed-build-timestamp.patch
+  CFBT=build-timestamp/compute-fixed-build-timestamp.patch
+  if [ $TS -ge 0 ]; then
+    if [ $TS -eq 0 ]; then
+      TS=$(date +%s)
+      printf '%s\n' "Using timestamp epoch: $TS"
+    fi
+    sed -e "/print/s@[0-9][0-9]*@$TS@" -i $OP_DIR/$CFBT
   fi
-  op_enable="$op_enable build-timestamp/compute-fixed-build-timestamp.patch"
+  op_enable="$op_enable $CFBT"
 fi
 
 
