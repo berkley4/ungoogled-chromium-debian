@@ -8,106 +8,64 @@
  import("//components/enterprise/buildflags/buildflags.gni")
  import("//components/guest_view/buildflags/buildflags.gni")
  import("//components/safe_browsing/buildflags.gni")
-@@ -803,34 +804,6 @@
-       "api/file_system/chrome_file_system_delegate.h",
-       "api/file_system/file_entry_picker.cc",
-       "api/file_system/file_entry_picker.h",
--      "api/image_writer_private/destroy_partitions_operation.cc",
--      "api/image_writer_private/destroy_partitions_operation.h",
--      "api/image_writer_private/error_constants.cc",
--      "api/image_writer_private/error_constants.h",
--      "api/image_writer_private/extraction_properties.cc",
--      "api/image_writer_private/extraction_properties.h",
--      "api/image_writer_private/image_writer_private_api.cc",
--      "api/image_writer_private/image_writer_private_api.h",
--      "api/image_writer_private/image_writer_utility_client.cc",
--      "api/image_writer_private/image_writer_utility_client.h",
--      "api/image_writer_private/operation.cc",
--      "api/image_writer_private/operation.h",
--      "api/image_writer_private/operation_manager.cc",
--      "api/image_writer_private/operation_manager.h",
--      "api/image_writer_private/removable_storage_provider.cc",
--      "api/image_writer_private/removable_storage_provider.h",
--      "api/image_writer_private/tar_extractor.cc",
--      "api/image_writer_private/tar_extractor.h",
--      "api/image_writer_private/write_from_file_operation.cc",
--      "api/image_writer_private/write_from_file_operation.h",
--      "api/image_writer_private/write_from_url_operation.cc",
--      "api/image_writer_private/write_from_url_operation.h",
--      "api/image_writer_private/xz_extractor.cc",
--      "api/image_writer_private/xz_extractor.h",
--      "api/image_writer_private/zip_extractor.cc",
--      "api/image_writer_private/zip_extractor.h",
--      "api/image_writer_private/zstd_extractor.cc",
--      "api/image_writer_private/zstd_extractor.h",
-       "api/language_settings_private/language_settings_private_api.cc",
-       "api/language_settings_private/language_settings_private_api.h",
-       "api/language_settings_private/language_settings_private_delegate.cc",
-@@ -887,6 +860,37 @@
-       "webstore_install_with_prompt.h",
-     ]
+@@ -2332,7 +2333,11 @@
+   # TODO(crbug.com/538632205): Rework `//chrome/test/BUILD.gn` to depend on
+   # per-API `unit_tests` targets directly (or via
+   # `//chrome/browser/extensions/api`).
+-  deps += [ "//chrome/browser/extensions/api/image_writer_private:unit_tests" ]
++  if (enable_extractors) {
++    deps += [
++      "//chrome/browser/extensions/api/image_writer_private:unit_tests"
++    ]
++  }
+ }
  
-+    if (enable_extractors) {
-+      sources += [
-+        "api/image_writer_private/destroy_partitions_operation.cc",
-+        "api/image_writer_private/destroy_partitions_operation.h",
-+        "api/image_writer_private/error_constants.cc",
-+        "api/image_writer_private/error_constants.h",
-+        "api/image_writer_private/extraction_properties.cc",
-+        "api/image_writer_private/extraction_properties.h",
-+        "api/image_writer_private/image_writer_private_api.cc",
-+        "api/image_writer_private/image_writer_private_api.h",
-+        "api/image_writer_private/image_writer_utility_client.cc",
-+        "api/image_writer_private/image_writer_utility_client.h",
-+        "api/image_writer_private/operation.cc",
-+        "api/image_writer_private/operation.h",
-+        "api/image_writer_private/operation_manager.cc",
-+        "api/image_writer_private/operation_manager.h",
-+        "api/image_writer_private/removable_storage_provider.cc",
-+        "api/image_writer_private/removable_storage_provider.h",
-+        "api/image_writer_private/tar_extractor.cc",
-+        "api/image_writer_private/tar_extractor.h",
-+        "api/image_writer_private/write_from_file_operation.cc",
-+        "api/image_writer_private/write_from_file_operation.h",
-+        "api/image_writer_private/write_from_url_operation.cc",
-+        "api/image_writer_private/write_from_url_operation.h",
-+        "api/image_writer_private/xz_extractor.cc",
-+        "api/image_writer_private/xz_extractor.h",
-+        "api/image_writer_private/zip_extractor.cc",
-+        "api/image_writer_private/zip_extractor.h",
-+      ]
-+    }
+ # By default these tests run on Win, Mac, Linux, Chrome OS and desktop Android.
+@@ -3269,8 +3274,11 @@
+   # TODO(crbug.com/538632205): Rework `//chrome/test/BUILD.gn` to depend on
+   # per-API `browser_tests` targets directly (or via
+   # `//chrome/browser/extensions/api`).
+-  deps +=
+-      [ "//chrome/browser/extensions/api/image_writer_private:browser_tests" ]
++  if (enable_extractors) {
++    deps += [
++      "//chrome/browser/extensions/api/image_writer_private:browser_tests"
++    ]
++  }
+ }
+ 
+ source_set("interactive_ui_tests") {
+--- a/chrome/browser/extensions/api/BUILD.gn
++++ b/chrome/browser/extensions/api/BUILD.gn
+@@ -4,6 +4,7 @@
+ 
+ import("//chrome/common/extensions/api/api_sources.gni")
+ import("//chrome/common/features.gni")
++import("//chrome/services/file_util/public/features.gni")
+ import("//extensions/buildflags/buildflags.gni")
+ import("//pdf/features.gni")
+ import("//tools/json_schema_compiler/json_schema_api.gni")
+@@ -43,7 +44,6 @@
+     "//chrome/browser/extensions/api/gcm",
+     "//chrome/browser/extensions/api/glic_private",
+     "//chrome/browser/extensions/api/history",
+-    "//chrome/browser/extensions/api/image_writer_private",
+     "//chrome/browser/extensions/api/module",
+     "//chrome/browser/extensions/api/notifications",
+     "//chrome/browser/extensions/api/omnibox",
+@@ -61,6 +61,12 @@
+     "//chrome/browser/extensions/api/webrtc_logging_private",
+   ]
+ 
++  if (enable_extractors) {
++    public_deps += [
++      "//chrome/browser/extensions/api/image_writer_private"
++    ]
++  }
 +
-     if (safe_browsing_mode != 0) {
-       sources += [
-         "api/safe_browsing_private/safe_browsing_private_event_router.cc",
-@@ -1157,7 +1161,6 @@
-       sources += [
-         "api/enterprise_reporting_private/chrome_desktop_report_request_helper.cc",
-         "api/enterprise_reporting_private/chrome_desktop_report_request_helper.h",
--        "api/image_writer_private/operation_nonchromeos.cc",
-       ]
-       deps += [
-         "//components/enterprise/common/proto:connectors_proto",
-@@ -1166,6 +1169,9 @@
-       if (use_gio) {
-         configs += [ "//build/linux:gio_config" ]
-       }
-+      if (enable_extractors) {
-+        sources += [ "api/image_writer_private/operation_nonchromeos.cc" ]
-+      }
-     }
- 
-     if (is_mac) {
-@@ -1178,7 +1184,7 @@
-       ]
-     }
- 
--    if (is_linux) {
-+    if (is_linux && enable_extractors) {
-       sources +=
-           [ "api/image_writer_private/removable_storage_provider_linux.cc" ]
-     }
+   if (enable_service_discovery) {
+     public_deps += [ "//chrome/browser/extensions/api/mdns" ]
+   }
 --- a/chrome/browser/extensions/keyed_services/chrome_browser_context_keyed_service_factories.cc
 +++ b/chrome/browser/extensions/keyed_services/chrome_browser_context_keyed_service_factories.cc
 @@ -39,9 +39,14 @@
@@ -127,7 +85,15 @@
  #include "chrome/browser/extensions/forced_extensions/assessment_assistant_tracker.h"
 --- a/chrome/browser/extensions/api/api_browser_context_keyed_service_factories.cc
 +++ b/chrome/browser/extensions/api/api_browser_context_keyed_service_factories.cc
-@@ -25,6 +25,7 @@
+@@ -11,7 +11,6 @@
+ #include "chrome/browser/extensions/api/gcm/extension_gcm_app_handler.h"
+ #include "chrome/browser/extensions/api/history/history_api.h"
+ #include "chrome/browser/extensions/api/identity/identity_api.h"
+-#include "chrome/browser/extensions/api/image_writer_private/operation_manager.h"
+ #include "chrome/browser/extensions/api/messaging/incognito_connectability.h"
+ #include "chrome/browser/extensions/api/notifications/extension_notification_display_helper_factory.h"
+ #include "chrome/browser/extensions/api/omnibox/omnibox_api.h"
+@@ -26,6 +25,7 @@
  #include "chrome/browser/extensions/api/web_navigation/web_navigation_api.h"
  #include "chrome/browser/extensions/commands/command_service.h"
  #include "chrome/common/buildflags.h"
@@ -135,14 +101,6 @@
  #include "extensions/browser/api/cookies/cookies_api.h"
  #include "extensions/buildflags/buildflags.h"
  #include "printing/buildflags/buildflags.h"
-@@ -38,7 +39,6 @@
- #include "chrome/browser/extensions/api/bookmark_manager_private/bookmark_manager_private_api.h"
- #include "chrome/browser/extensions/api/braille_display_private/braille_display_private_api.h"
- #include "chrome/browser/extensions/api/enterprise_reporting_private/enterprise_reporting_private_event_router.h"
--#include "chrome/browser/extensions/api/image_writer_private/operation_manager.h"
- #include "chrome/browser/extensions/api/language_settings_private/language_settings_private_delegate_factory.h"
- #include "chrome/browser/extensions/api/networking_private/networking_private_ui_delegate_factory_impl.h"
- #include "chrome/browser/extensions/api/passwords_private/passwords_private_delegate_factory.h"
 @@ -69,6 +69,10 @@
  #include "extensions/browser/api/bluetooth_low_energy/bluetooth_low_energy_api.h"
  #endif
@@ -154,16 +112,16 @@
  #if BUILDFLAG(ENABLE_SERVICE_DISCOVERY)
  #include "chrome/browser/extensions/api/mdns/mdns_api.h"
  #endif
-@@ -122,7 +126,9 @@
- #if BUILDFLAG(IS_CHROMEOS)
-   extensions::InputImeAPI::GetFactoryInstance();
- #endif
+@@ -92,7 +96,9 @@
+   extensions::ExtensionGCMAppHandler::GetFactoryInstance();
+   extensions::HistoryAPI::GetFactoryInstance();
+   extensions::IdentityAPI::GetFactoryInstance();
 +#if BUILDFLAG(ENABLE_EXTRACTORS)
    extensions::image_writer::OperationManager::GetFactoryInstance();
 +#endif
-   extensions::LanguageSettingsPrivateDelegateFactory::GetInstance();
- #if BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC)
-   auto networking_private_ui_delegate_factory =
+   extensions::IncognitoConnectability::EnsureFactoryBuilt();
+ #if BUILDFLAG(ENABLE_SERVICE_DISCOVERY)
+   extensions::MDnsAPI::GetFactoryInstance();
 --- a/chrome/common/extensions/api/api_sources.gni
 +++ b/chrome/common/extensions/api/api_sources.gni
 @@ -3,6 +3,7 @@
@@ -174,25 +132,25 @@
  import("//components/guest_view/buildflags/buildflags.gni")
  import("//pdf/features.gni")
  
-@@ -85,7 +86,6 @@
-     "enterprise_reporting_private.webidl",
-     "experimental_actor.webidl",
-     "experimental_ai_data.webidl",
--    "image_writer_private.webidl",
-     "indigo_private.webidl",
-     "language_settings_private.webidl",
-     "passwords_private.webidl",
-@@ -99,6 +99,10 @@
-     "webrtc_desktop_capture_private.idl",
-   ]
+@@ -28,7 +29,6 @@
+   "glic_private.webidl",
+   "history.json",
+   "identity.webidl",
+-  "image_writer_private.webidl",
+   "instance_id.json",
+   "notifications.webidl",
+   "omnibox.json",
+@@ -49,6 +49,10 @@
+   "windows.json",
+ ]
  
 +  if (enable_extractors) {
 +    schema_sources_ += [ "image_writer_private.idl" ]
 +  }
 +
-   if (is_win || is_mac || is_linux) {
-     schema_sources_ += [ "web_authentication_proxy.webidl" ]
-   }
+ if (enable_service_discovery) {
+   schema_sources_ += [ "mdns.idl" ]
+ }
 --- a/chrome/test/BUILD.gn
 +++ b/chrome/test/BUILD.gn
 @@ -28,6 +28,7 @@
@@ -203,8 +161,8 @@
  import("//chrome/services/speech/buildflags/buildflags.gni")
  import("//chrome/test/include_js_tests.gni")
  import("//components/allocation_recorder/testing/testing.gni")
-@@ -3465,9 +3466,12 @@
-       "//chrome/browser/web_applications:web_app_test",
+@@ -3350,9 +3351,12 @@
+       "//chrome/browser/web_applications:unit_tests",
        "//chrome/browser/web_applications:web_applications_unit_tests",
        "//chrome/browser/web_applications/extensions:unit_tests",
 -      "//chrome/utility/image_writer:unit_tests",
