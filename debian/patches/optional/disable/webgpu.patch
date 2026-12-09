@@ -1,6 +1,6 @@
 --- a/content/utility/on_device_model/on_device_model_sandbox_init.cc
 +++ b/content/utility/on_device_model/on_device_model_sandbox_init.cc
-@@ -26,7 +26,7 @@
+@@ -32,7 +32,7 @@
  #include "sandbox/policy/linux/sandbox_linux.h"
  #endif
  
@@ -9,7 +9,7 @@
      !(BUILDFLAG(IS_LINUX) && BUILDFLAG(ENABLE_CAST_RECEIVER))
  #include "base/feature_list.h"
  #include "third_party/dawn/include/dawn/dawn_proc.h"          // nogncheck
-@@ -72,7 +72,8 @@
+@@ -112,7 +112,8 @@
  // adapter. This makes sure any relevant drivers or other libs are loaded before
  // enabling the sandbox.
  BASE_FEATURE(kOnDeviceModelWarmDrivers,
@@ -19,7 +19,7 @@
               base::FEATURE_ENABLED_BY_DEFAULT
  #else
               base::FEATURE_DISABLED_BY_DEFAULT
-@@ -121,7 +122,7 @@
+@@ -165,7 +166,7 @@
      // Warm any relevant drivers before attempting to bring up the sandbox. For
      // good measure we initialize a device instance for any adapter with an
      // appropriate backend on top of any integrated or discrete GPU.
@@ -46,7 +46,7 @@
      "//gpu/command_buffer/client:raster",
 --- a/gpu/command_buffer/service/BUILD.gn
 +++ b/gpu/command_buffer/service/BUILD.gn
-@@ -326,7 +326,10 @@
+@@ -325,7 +325,10 @@
    ]
  
    if (use_dawn) {
@@ -58,7 +58,7 @@
      sources += [
        "dawn_caching_interface.cc",
        "dawn_caching_interface.h",
-@@ -397,7 +400,6 @@
+@@ -396,7 +399,6 @@
      "//third_party/angle:angle_version_info",
      "//third_party/angle:translator",
      "//third_party/dawn/include/dawn:cpp_headers",

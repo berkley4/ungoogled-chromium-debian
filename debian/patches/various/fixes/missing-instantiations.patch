@@ -1,6 +1,6 @@
 --- a/content/browser/loader/url_loader_factory_utils.cc
 +++ b/content/browser/loader/url_loader_factory_utils.cc
-@@ -351,5 +351,19 @@
+@@ -387,5 +387,19 @@
        std::move(devtools_params), std::move(receiver_to_connect));
  }
  
@@ -38,7 +38,7 @@
      const EphemeralRangeTemplate<Strategy>& range) {
 --- a/v8/src/codegen/code-stub-assembler.cc
 +++ b/v8/src/codegen/code-stub-assembler.cc
-@@ -15656,6 +15656,12 @@
+@@ -15412,6 +15412,12 @@
      TNode<RawPtrT> start_index, TNode<RawPtrT> end_index,
      const FastLoopBody<RawPtrT>& body, int increment,
      LoopUnrollingMode unrolling_mode, IndexAdvanceMode advance_mode);

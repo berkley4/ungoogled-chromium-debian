@@ -27,20 +27,17 @@ Stuff like chai, jszip, and node-d3 are packaged for debian already.
        "//third_party/hyphenation-patterns:test_data",
      ]
  
-@@ -1512,10 +1510,6 @@
+@@ -1507,7 +1505,6 @@
        "//third_party/blink/web_tests/VirtualTestSuites",
        "//third_party/blink/web_tests/W3CImportExpectations",
        "//third_party/blink/web_tests/paint/invalidation/repaint-overlay/",
--      "//third_party/catapult/common/py_utils/",
--      "//third_party/catapult/devil/",
--      "//third_party/catapult/dependency_manager/",
 -      "//third_party/catapult/third_party/typ/",
        "//third_party/depot_tools/pylint-2.7",
        "//third_party/depot_tools/pylint_main.py",
        "//third_party/depot_tools/pylintrc-2.7",
 --- a/chrome/chrome_paks.gni
 +++ b/chrome/chrome_paks.gni
-@@ -289,8 +289,6 @@
+@@ -290,8 +290,6 @@
          "$root_gen_dir/chrome/webui_toolbar_shared_resources.pak",
          "$root_gen_dir/chrome/whats_new_resources.pak",
          "$root_gen_dir/components/headless/command_handler/headless_command_resources.pak",
@@ -49,7 +46,7 @@ Stuff like chai, jszip, and node-d3 are packaged for debian already.
        ]
  
        deps += [
-@@ -298,7 +296,6 @@
+@@ -299,7 +297,6 @@
          "//chrome/browser/indigo/resources:browser_resources",
          "//chrome/browser/resources/contextual_cueing/internals:resources",
          "//components/headless/command_handler",
@@ -59,7 +56,7 @@ Stuff like chai, jszip, and node-d3 are packaged for debian already.
          sources += [
 --- a/chrome/test/BUILD.gn
 +++ b/chrome/test/BUILD.gn
-@@ -4420,7 +4420,6 @@
+@@ -4265,7 +4265,6 @@
        "//chrome/test/data/password/captured_sites/",
        "//chrome/test/data/web_page_replay_go_helper_scripts/automation_helper.js",
        "//components/test/data/autofill/web_page_replay_support_files/",
@@ -67,7 +64,7 @@ Stuff like chai, jszip, and node-d3 are packaged for debian already.
      ]
      if (!is_chromeos) {
        data += [ "//third_party/webpagereplay/" ]
-@@ -4534,7 +4533,6 @@
+@@ -4378,7 +4377,6 @@
      deps = [ "//tools/perf/chrome_telemetry_build:telemetry_chrome_test" ]
  
      data = [
@@ -77,7 +74,7 @@ Stuff like chai, jszip, and node-d3 are packaged for debian already.
      ]
 --- a/content/browser/BUILD.gn
 +++ b/content/browser/BUILD.gn
-@@ -3465,7 +3465,6 @@
+@@ -3455,7 +3455,6 @@
        "//components/speech",
        "//components/vector_icons",
        "//components/webauthn/json",
@@ -148,20 +145,15 @@ Stuff like chai, jszip, and node-d3 are packaged for debian already.
  TracingUI::~TracingUI() = default;
 --- a/content/shell/BUILD.gn
 +++ b/content/shell/BUILD.gn
-@@ -586,13 +586,6 @@
+@@ -583,7 +583,7 @@
      sources += [ "$root_gen_dir/content/webxr_internals_resources.pak" ]
    }
  
 -  if (!is_android && !is_ios) {
--    deps += [ "//content/browser/tracing:resources" ]
--    sources += [
--      "$root_gen_dir/content/browser/tracing/tracing_resources.pak",
--      "$root_gen_dir/content/traces_internals_resources.pak",
--    ]
--  }
- 
-   if (is_ios) {
++  if (!is_android && !is_ios && !is_linux) {
+     deps += [ "//content/browser/tracing:resources" ]
      sources += [
+       "$root_gen_dir/content/browser/tracing/tracing_resources.pak",
 --- a/mojo/public/tools/BUILD.gn
 +++ b/mojo/public/tools/BUILD.gn
 @@ -17,6 +17,5 @@
@@ -193,7 +185,7 @@ Stuff like chai, jszip, and node-d3 are packaged for debian already.
      data_deps += [ ":wpt_tests_mojo_bindings" ]
 --- a/third_party/webrtc/test/BUILD.gn
 +++ b/third_party/webrtc/test/BUILD.gn
-@@ -383,10 +383,6 @@
+@@ -400,10 +400,6 @@
    ]
    if (rtc_enable_protobuf) {
      sources += [ "testsupport/perf_test_histogram_writer.cc" ]
@@ -204,7 +196,7 @@ Stuff like chai, jszip, and node-d3 are packaged for debian already.
    } else {
      sources += [ "testsupport/perf_test_histogram_writer_no_protobuf.cc" ]
    }
-@@ -1269,7 +1265,6 @@
+@@ -1285,7 +1281,6 @@
          deps = [
            ":perf_test",
            ":test_support",
@@ -259,7 +251,7 @@ Stuff like chai, jszip, and node-d3 are packaged for debian already.
  //tools/grit/grit/clique.py
 --- a/tools/gritsettings/resource_ids.spec
 +++ b/tools/gritsettings/resource_ids.spec
-@@ -1560,10 +1560,6 @@
+@@ -1564,10 +1564,6 @@
      "META": {"sizes": {"includes": [20,],}},
      "includes": [8260],
    },
@@ -272,7 +264,7 @@ Stuff like chai, jszip, and node-d3 are packaged for debian already.
      "includes": [8320],
 --- a/tools/metrics/BUILD.gn
 +++ b/tools/metrics/BUILD.gn
-@@ -65,7 +65,6 @@
+@@ -71,7 +71,6 @@
      # The run_isolated_script_test.py script and its dependencies.
      "//testing/scripts/run_isolated_script_test.py",
      "//testing/scripts/common.py",
@@ -282,7 +274,7 @@ Stuff like chai, jszip, and node-d3 are packaged for debian already.
      "//tools/json_comment_eater/json_comment_eater.py",
 --- a/tools/perf/chrome_telemetry_build/BUILD.gn
 +++ b/tools/perf/chrome_telemetry_build/BUILD.gn
-@@ -187,7 +187,6 @@
+@@ -188,7 +188,6 @@
    ]
    data_deps = [
      "//testing:test_scripts_shared",
@@ -290,10 +282,10 @@ Stuff like chai, jszip, and node-d3 are packaged for debian already.
      "//tools/metrics:metrics_python_tests",
    ]
  
-@@ -239,7 +238,5 @@
-       "//build/android:devil_chromium_py",
-       "//build/android:stack_tools",
-     ]
+@@ -245,7 +244,5 @@
+     if (checkout_fuchsia) {
+       data_deps += [ "//build/fuchsia/starview:run_cuttlefish" ]
+     }
 -  } else if (!is_fuchsia) {
 -    data_deps += [ "//third_party/catapult/telemetry:bitmaptools" ]
    }

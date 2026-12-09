@@ -11,7 +11,7 @@
          "//third_party/crashpad/crashpad/tools:crashpad_database_util",
 --- a/chrome/BUILD.gn
 +++ b/chrome/BUILD.gn
-@@ -329,7 +329,9 @@
+@@ -334,7 +334,9 @@
          "//chrome/common:buildflags",
        ]
  
@@ -22,7 +22,7 @@
  
        ldflags = []
  
-@@ -1873,7 +1875,6 @@
+@@ -1890,7 +1892,6 @@
    if (!(is_debug && use_debug_fission)) {
      group("linux_symbols") {
        deps = [
@@ -30,7 +30,7 @@
          ":chrome_symbols",
        ]
        if (is_linux) {
-@@ -1910,17 +1911,19 @@
+@@ -1927,17 +1928,19 @@
        deps = [ ":chrome" ]
      }
  
@@ -61,7 +61,7 @@
      extract_symbols("swiftshader_vk_symbols") {
 --- a/chrome/installer/linux/BUILD.gn
 +++ b/chrome/installer/linux/BUILD.gn
-@@ -72,7 +72,6 @@
+@@ -75,7 +75,6 @@
  
  packaging_files_executables = [
    "$root_out_dir/chrome",
@@ -69,7 +69,7 @@
    "$root_out_dir/chrome_management_service",
    "$root_out_dir/chrome_sandbox",
  ]
-@@ -212,11 +211,6 @@
+@@ -215,11 +214,6 @@
    deps = [ "//chrome" ]
  }
  
@@ -81,7 +81,7 @@
  strip_binary("strip_chrome_management_service") {
    binary_input = "$root_out_dir/chrome_management_service"
    deps = [ "//chrome/browser/enterprise/connectors/device_trust/key_management/installer/management_service:chrome_management_service" ]
-@@ -478,7 +472,6 @@
+@@ -481,7 +475,6 @@
      ":deb_packaging_files",
      ":save_build_info",
      ":strip_chrome_binary",
@@ -89,7 +89,7 @@
      ":strip_chrome_management_service",
      ":strip_chrome_sandbox",
      ":theme_files",
-@@ -488,7 +481,6 @@
+@@ -491,7 +484,6 @@
      "//chrome:packed_resources",
      "//chrome/browser/enterprise/connectors/device_trust/key_management/installer/management_service:chrome_management_service",
      "//chrome/browser/resources/media/mei_preload:component",
@@ -99,7 +99,7 @@
    if (bundle_widevine_cdm) {
 --- a/chrome/test/BUILD.gn
 +++ b/chrome/test/BUILD.gn
-@@ -347,10 +347,6 @@
+@@ -336,10 +336,6 @@
      ]
    }
  
@@ -121,7 +121,7 @@
      sources += [ "crashpad_linux.cc" ]
      data_deps = [ ":chrome_crashpad_handler" ]
    }
-@@ -285,7 +285,7 @@
+@@ -276,7 +276,7 @@
    }
  }
  
@@ -132,7 +132,7 @@
    executable("chrome_crashpad_handler") {
 --- a/content/shell/BUILD.gn
 +++ b/content/shell/BUILD.gn
-@@ -804,7 +804,7 @@
+@@ -801,7 +801,7 @@
      if (is_win) {
        data_deps +=
            [ "//third_party/crashpad/crashpad/handler:crashpad_handler" ]

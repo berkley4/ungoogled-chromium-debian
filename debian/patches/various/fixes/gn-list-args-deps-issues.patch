@@ -38,7 +38,7 @@
      "//ui/gfx/animation",
 --- a/chrome/test/BUILD.gn
 +++ b/chrome/test/BUILD.gn
-@@ -3869,7 +3869,6 @@
+@@ -3729,7 +3729,6 @@
          "//testing/gtest",
          "//third_party/hunspell",
          "//third_party/icu",
@@ -46,7 +46,7 @@
          "//ui/base:test_support",
          "//ui/events:test_support",
          "//ui/ozone",
-@@ -4473,7 +4472,6 @@
+@@ -4317,7 +4316,6 @@
        "//testing/gtest",
        "//third_party/hunspell",
        "//third_party/icu",

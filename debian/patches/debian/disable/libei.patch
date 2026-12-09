@@ -6,7 +6,7 @@ we re-add libei.
 
 --- a/remoting/host/BUILD.gn
 +++ b/remoting/host/BUILD.gn
-@@ -700,7 +700,6 @@
+@@ -701,7 +701,6 @@
      deps += [
        "//remoting/host/linux:platform_impls",
        "//remoting/host/linux:utils",
@@ -16,7 +16,7 @@ we re-add libei.
        "//ui/gfx/x",
 --- a/remoting/host/linux/BUILD.gn
 +++ b/remoting/host/linux/BUILD.gn
-@@ -384,7 +384,6 @@
+@@ -426,7 +426,6 @@
      "//remoting/proto",
      "//remoting/protocol",
      "//sandbox/linux:seccomp_bpf",

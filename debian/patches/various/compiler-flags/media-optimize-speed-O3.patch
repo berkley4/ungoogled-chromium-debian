@@ -1,6 +1,6 @@
 --- a/media/audio/BUILD.gn
 +++ b/media/audio/BUILD.gn
-@@ -145,8 +145,10 @@
+@@ -147,8 +147,10 @@
    ]
    libs = []
    defines = []
@@ -43,7 +43,7 @@
      "//base",
 --- a/media/formats/BUILD.gn
 +++ b/media/formats/BUILD.gn
-@@ -117,7 +117,11 @@
+@@ -118,7 +118,11 @@
      "//third_party/libwebm",
    ]
  

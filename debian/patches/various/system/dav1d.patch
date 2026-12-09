@@ -20,8 +20,8 @@
  namespace {
 --- a/media/filters/dav1d_video_decoder.cc
 +++ b/media/filters/dav1d_video_decoder.cc
-@@ -26,7 +26,7 @@
- #include "third_party/skia/include/core/SkData.h"
+@@ -20,7 +20,7 @@
+ #include "ui/gfx/color_space.h"
  
  extern "C" {
 -#include "third_party/dav1d/libdav1d/include/dav1d/dav1d.h"

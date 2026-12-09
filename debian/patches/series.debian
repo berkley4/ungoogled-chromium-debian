@@ -181,10 +181,6 @@ optional/system/openh264.patch
 #optional/system/rust/no-alloc-shim.patch
 optional/system/vaapi/enable-hardware-accelerated-mjpeg.patch
 
-addenda/0001-lavf-oggparsevorbis-restore-page-start-timestamp-cal.patch
-addenda/0002-libavformat-flacdec-error-on-overflow-in-metadata.patch
-addenda/0003-lavf-oggparsevorbis-set-stream-start_time-before-app.patch
-addenda/0004-avformat-demux-pick-the-replacement-probe-decoder-li.patch
 addenda/0005-Block-off-theora-support-in-ogg-parsing.patch
 addenda/0006-avformat-mov-ignore-sample-description-atoms-outside.patch
 addenda/0007-ffmpeg-Explicitly-use-the-small-code-model-for-x64-b.patch

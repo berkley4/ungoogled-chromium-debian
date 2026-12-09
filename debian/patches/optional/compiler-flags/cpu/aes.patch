@@ -1,6 +1,6 @@
 --- a/build/config/compiler/BUILD.gn
 +++ b/build/config/compiler/BUILD.gn
-@@ -2644,6 +2644,7 @@
+@@ -2646,6 +2646,7 @@
        "-mpclmul",
        "-march=x86-64-v2",
        "-mtune=generic",

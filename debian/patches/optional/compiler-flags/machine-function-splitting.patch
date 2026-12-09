@@ -16,7 +16,7 @@
      if (use_thin_lto) {
 --- a/build/config/compiler/BUILD.gn
 +++ b/build/config/compiler/BUILD.gn
-@@ -2618,11 +2618,6 @@
+@@ -2620,11 +2620,6 @@
        "-ffunction-sections",
        "-fdebug-types-section",
      ]

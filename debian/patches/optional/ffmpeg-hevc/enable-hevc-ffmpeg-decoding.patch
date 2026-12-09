@@ -14,7 +14,7 @@ etc... as long as ffmpeg support it.
 
 --- a/media/base/supported_types.cc
 +++ b/media/base/supported_types.cc
-@@ -229,25 +229,12 @@
+@@ -230,25 +230,12 @@
  #endif  // !BUILDFLAG(USE_PROPRIETARY_CODECS)
  
  bool IsDecoderHevcProfileSupported(const VideoType& type) {
@@ -44,7 +44,7 @@ etc... as long as ffmpeg support it.
  }
  
  bool IsDecoderVp9ProfileSupported(const VideoType& type) {
-@@ -580,7 +567,7 @@
+@@ -611,7 +598,7 @@
  
  bool IsDecoderBuiltInVideoCodec(VideoCodec codec) {
  #if BUILDFLAG(ENABLE_FFMPEG_VIDEO_DECODERS) && BUILDFLAG(USE_PROPRIETARY_CODECS)
@@ -73,8 +73,8 @@ etc... as long as ffmpeg support it.
 -    case VideoCodec::kHEVC:
      case VideoCodec::kVP9:
      case VideoCodec::kAV1:
-     case VideoCodec::kDolbyVision:
-@@ -84,6 +83,7 @@
+     case VideoCodec::kAV2:
+@@ -85,6 +84,7 @@
        NOTREACHED();
  
      case VideoCodec::kH264:
@@ -82,7 +82,7 @@ etc... as long as ffmpeg support it.
        // Normalize to three threads for 1080p content, then scale linearly
        // with number of pixels.
        // Examples:
-@@ -117,8 +117,9 @@
+@@ -118,8 +118,9 @@
  
  // static
  bool FFmpegVideoDecoder::IsCodecSupported(VideoCodec codec) {
