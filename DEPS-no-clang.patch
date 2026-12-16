@@ -1,6 +1,6 @@
 --- a/DEPS
 +++ b/DEPS
-@@ -806,7 +806,7 @@
+@@ -798,7 +798,7 @@
    },
    'src/buildtools/linux64-format': {
      'bucket': 'chromium-clang-format',
@@ -9,7 +9,7 @@
      'dep_type': 'gcs',
      'objects': [
        {
-@@ -935,7 +935,7 @@
+@@ -927,7 +927,7 @@
    'src/third_party/llvm-build/Release+Asserts': {
      'dep_type': 'gcs',
      'bucket': 'chromium-browser-clang',
@@ -17,4 +17,4 @@
 +    'condition': 'llvm_force_head_revision',
      'objects': [
        {
-         'object_name': 'Linux_x64/clang-android-runtime-library-llvmorg-24-init-14453-ge063be79-1.tar.xz',
+         'object_name': 'Linux_x64/clang-android-runtime-library-llvmorg-24-init-17044-gc3223914-1.tar.xz',

@@ -1,6 +1,6 @@
 --- a/DEPS
 +++ b/DEPS
-@@ -2364,7 +2364,7 @@
+@@ -2332,7 +2332,7 @@
            'version': Var('cpython3_version'),
          },
        ],
@@ -9,7 +9,7 @@
        'dep_type': 'cipd',
    },
  
-@@ -2377,7 +2377,7 @@
+@@ -2345,7 +2345,7 @@
            'version': Var('cpython3_version'),
          },
        ],
@@ -18,7 +18,7 @@
        'dep_type': 'cipd',
    },
  
-@@ -4159,6 +4159,7 @@
+@@ -4115,6 +4115,7 @@
    {
      'name': 'vpython3_common',
      'pattern': '.',
