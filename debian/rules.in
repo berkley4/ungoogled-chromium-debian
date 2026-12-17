@@ -314,7 +314,7 @@ override_dh_auto_configure: revert_unbundle
 	test ! -f $(DEBIAN)/en-US.pak || test ! -d $(OUT_DIR)/locales || mv $(DEBIAN)/en-US.pak $(OUT_DIR)/locales/
 	test -h $(OUT_DIR)/icudtl.dat || ln -sf ../../third_party/icu/common/icudtl.dat -t $(OUT_DIR)
 	for h in cabac.c parse.c parser.c; do test -h $$h || ln -sf $(HEVC_DIR)/$$h $(HEVC_DIR)/autorename_libavcodec_hevc_$$h; done
-	for i in benches data generated scripts src; do test -d $(RF_DIR)/$i || ln -s ../../$(RFC_DIR)/$i -t $(RF_DIR); done
+	for i in benches data generated scripts src; do test -d $(RF_DIR)/$$i || ln -s ../../$(RFC_DIR)/$$i -t $(RF_DIR); done
 	#mkdir -p $(BTS_DIR)/linux64-format
 	#test -h $(BTS_DIR)/linux64-format/clang-format || ln -sf $(LLVM_DIR)/clang-format -t $(BTS_DIR)/linux64-format
 
