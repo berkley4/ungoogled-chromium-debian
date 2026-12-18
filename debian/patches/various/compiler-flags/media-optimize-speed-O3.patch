@@ -73,7 +73,7 @@
  source_set("unit_tests") {
 --- a/third_party/ffmpeg/BUILD.gn
 +++ b/third_party/ffmpeg/BUILD.gn
-@@ -295,7 +295,7 @@
+@@ -305,7 +305,7 @@
    # that are under "if (0)" style sections.  Which lead to link time errors
    # when for example it tries to link an ARM symbol on X86.
    configs -= [ "//build/config/compiler:default_optimization" ]

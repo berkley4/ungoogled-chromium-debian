@@ -162,7 +162,7 @@ profiles to have software HEVC decoding ability.
      NULL };
 --- a/third_party/ffmpeg/ffmpeg_generated.gni
 +++ b/third_party/ffmpeg/ffmpeg_generated.gni
-@@ -314,6 +314,21 @@
+@@ -313,6 +313,21 @@
      (is_win && ffmpeg_branding == "Chrome") ||
      (use_linux_config && ffmpeg_branding == "Chrome")) {
    ffmpeg_c_sources += [
@@ -184,7 +184,7 @@ profiles to have software HEVC decoding ability.
      "libavcodec/aom_film_grain.c",
      "libavcodec/atsc_a53.c",
      "libavcodec/autorename_libavcodec_bswapdsp.c",
-@@ -354,6 +369,24 @@
+@@ -353,6 +368,24 @@
      (is_win && current_cpu == "x86" && ffmpeg_branding == "Chrome") ||
      (use_linux_config && current_cpu == "x86" && ffmpeg_branding == "Chrome")) {
    ffmpeg_c_sources += [
